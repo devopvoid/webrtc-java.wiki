@@ -1,4 +1,4 @@
-Welcome to the webrtc-java wiki! This wiki gives you a short overview over the functionalities of this project.
+Welcome to the webrtc-java wiki! This wiki gives you a short overview over the functionalities of this project. It is assumed that you have a basic understanding of WebRTC concepts and usage.
 
 ### Getting started with media devices
 Cameras and microphones play a key role in WebRTC. In a more complex application, you will most likely want to check all the connected cameras and microphones and select the appropriate device for the WebRTC session. These devices can be enumerated with the class `MediaDevices`. With `MediaDevices` you can also listen for device changes, whenever a device is connected or disconnected.
