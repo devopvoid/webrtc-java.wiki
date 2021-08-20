@@ -6,28 +6,28 @@ Cameras and microphones play a key role in WebRTC. In a more complex application
 **Enumerating connected media devices**
 
 Query microphones:
-```
+```java
 for (AudioDevice mic : MediaDevices.getAudioCaptureDevices()) {
 	System.out.println(mic);
 }
 ```
 
 Query speakers and playback devices:
-```
+```java
 for (AudioDevice speaker : MediaDevices.getAudioRenderDevices()) {
 	System.out.println(speaker);
 }
 ```
 
 Query cameras:
-```
+```java
 for (VideoDevice cam : MediaDevices.getVideoCaptureDevices()) {
 	System.out.println(cam);
 }
 ```
 
 Query camera capabilities:
-```
+```java
 for (VideoDevice cam : MediaDevices.getVideoCaptureDevices()) {
 	System.out.println(cam);
 
@@ -41,7 +41,7 @@ for (VideoDevice cam : MediaDevices.getVideoCaptureDevices()) {
 
 Observe whenever a device has been (dis)connected, e.g., by USB or Bluetooth.
 
-```
+```java
 MediaDevices.addDeviceChangeListener(new DeviceChangeListener() {
 
 	@Override
