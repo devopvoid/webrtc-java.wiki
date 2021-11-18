@@ -73,7 +73,8 @@ config.voiceDetectionEnabled = true;
 AudioProcessing audioProcessing = new AudioProcessing();
 audioProcessing.applyConfig(config);
 
-// Process input rate of 48 kHz with one channel (mono, can be 2 for stereo, etc.), depending on your device/stream configuration.
+// Process input rate of 48 kHz with one channel (mono, can be 2 for stereo, etc.),
+// depending on your device/stream configuration.
 AudioProcessingStreamConfig streamConfig = new AudioProcessingStreamConfig(48000, 1);
 
 AudioSink sink = new AudioSink() {
