@@ -1,5 +1,7 @@
 ### Capture audio frames with AudioRecorder
 
+The `AudioRecorder` allows you to record audio from an audio input device, e.g. microphone. To enumerate devices you can use `MediaDevices.getAudioCaptureDevices()`. For more detail on devices read the [[MediaDevices|Media-devices]] section.
+
 ```Java
 AudioDevice device = getAudioDevice("...");
 
@@ -32,7 +34,7 @@ recorder.stop();
 Let's assume we want to convert recorded audio which comes from a microphone to a different sampling rate. For the sake of simplicity we extend the `AudioSink` from the previous example.
 
 ```Java
-// Convert from the WebRTC native rate 48 kHz to 32 kHz.
+// Convert from the sampling rate of 48 kHz to 32 kHz.
 AudioResampler resampler = new AudioResampler(48000, 32000);
 
 AudioSink sink = new AudioSink() {
@@ -48,5 +50,51 @@ AudioSink sink = new AudioSink() {
 		// write(dst, 0, nResampled * nBytesPerSample);
 	}
 };
+```
 
+### Enhance audio quality with AudioProcessing
+
+With `AudioProcessing` you can enable audio filters which will enhance audio quality, e.g. filtering out (suppress) noise and echo or remove low frequencies. In addition, `AudioProcessingStats` can be gathered, e.g. to retrieve the audio signal level or if voice has been detected in an audio section.
+
+Below we extend the `AudioSink` from the first example.
+
+```Java
+// Configure audio filters you want to enable.
+AudioProcessingConfig config = new AudioProcessingConfig();
+config.echoCancellerEnabled = true;
+config.residualEchoDetectorEnabled = true;
+config.gainControlEnabled = true;
+config.highPassFilterEnabled = true;
+config.noiseSuppressionEnabled = true;
+config.transientSuppressionEnabled = true;
+config.levelEstimationEnabled = true;
+config.voiceDetectionEnabled = true;
+
+AudioProcessing audioProcessing = new AudioProcessing();
+audioProcessing.applyConfig(config);
+
+// Process input rate of 48 kHz with one channel (mono, can be 2 for stereo, etc.), depending on your device/stream configuration.
+AudioProcessingStreamConfig streamConfig = new AudioProcessingStreamConfig(48000, 1);
+
+AudioSink sink = new AudioSink() {
+
+	@Override
+	public void onRecordedData(byte[] audioSamples, int nSamples,
+			int nBytesPerSample, int nChannels, int samplesPerSec,
+			int totalDelayMS, int clockDrift) {
+		// Perform in-place analysis and processing:
+		// - Result is written again into 'audioSamples'.
+		// - Or create your own target buffer.
+		audioProcessing.processStream(audioSamples, streamConfig, streamConfig, audioSamples);
+
+		// Show some statistics.
+		AudioProcessingStats stats = audioProcessing.getStatistics();
+
+		System.out.printf("%d, %d, %b %n", stats.delayMs,
+				stats.outputRmsDbfs, stats.voiceDetected);
+
+		// To save enhanced audio. Not required if you're only interested in statistics.
+		// write(audioSamples, 0, nSamples * nBytesPerSample);
+	}
+};
 ```
