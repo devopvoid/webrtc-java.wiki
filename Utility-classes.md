@@ -2,6 +2,8 @@
 
 The `AudioRecorder` allows you to record audio from an audio input device, e.g. microphone. To enumerate devices you can use `MediaDevices.getAudioCaptureDevices()`. For more detail on devices read the [[MediaDevices|Media-devices]] section.
 
+**Note:** Each sample is assumed to be a 16-bit PCM sample.
+
 ```Java
 AudioDevice device = getAudioDevice("...");
 
@@ -34,8 +36,8 @@ recorder.stop();
 Let's assume we want to convert recorded audio which comes from a microphone to a different sampling rate. For the sake of simplicity we extend the `AudioSink` from the previous example.
 
 ```Java
-// Convert from the sampling rate of 48 kHz to 32 kHz.
-AudioResampler resampler = new AudioResampler(48000, 32000);
+// Convert from the sampling rate of 48 kHz to 32 kHz with two channels (stereo).
+AudioResampler resampler = new AudioResampler(48000, 32000, 2);
 
 AudioSink sink = new AudioSink() {
 
@@ -45,9 +47,9 @@ AudioSink sink = new AudioSink() {
 			int totalDelayMS, int clockDrift) {
 		byte[] dst = new byte[nSamples * nBytesPerSample];
 
-		int nResampled = resampler.resample(audioSamples, nSamples, dst);
+		int nResampled = resampler.resample(audioSamples, nSamples * nChannels, dst);
 
-		// write(dst, 0, nResampled * nBytesPerSample);
+		// write(dst, 0, nResampled * (nBytesPerSample / nChannels));
 	}
 };
 ```
