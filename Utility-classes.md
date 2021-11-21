@@ -63,14 +63,16 @@ Below we extend the `AudioSink` from the first example.
 ```Java
 // Configure audio filters you want to enable.
 AudioProcessingConfig config = new AudioProcessingConfig();
-config.echoCancellerEnabled = true;
-config.residualEchoDetectorEnabled = true;
-config.gainControlEnabled = true;
-config.highPassFilterEnabled = true;
-config.noiseSuppressionEnabled = true;
-config.transientSuppressionEnabled = true;
-config.levelEstimationEnabled = true;
-config.voiceDetectionEnabled = true;
+config.echoCanceller.enabled = true;
+config.echoCanceller.enforceHighPassFiltering = true;
+config.gainControl.enabled = true;
+config.highPassFilter.enabled = true;
+config.noiseSuppression.enabled = true;
+config.noiseSuppression.level = NoiseSuppression.Level.HIGH;
+config.residualEchoDetector.enabled = true;
+config.transientSuppression.enabled = true;
+config.levelEstimation.enabled = true;
+config.voiceDetection.enabled = true;
 
 AudioProcessing audioProcessing = new AudioProcessing();
 audioProcessing.applyConfig(config);
