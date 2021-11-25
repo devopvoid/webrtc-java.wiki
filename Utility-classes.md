@@ -54,6 +54,28 @@ AudioSink sink = new AudioSink() {
 };
 ```
 
+### Audio resampling and remixing with AudioConverter
+
+The `AudioConverter` is an extension of the `AudioResampler` with the additional support of channel remixing.
+
+```Java
+// Convert audio with 48 kHz stereo to 44.1 kHz mono.
+AudioConverter converter = new AudioConverter(48000, 2 44100, 1);
+
+// 48000 / 100 (10 ms frame) * 2 (channels) * 2 (16-bit PCM sample)
+byte[] input = new byte[48000 / 100 * 2 * 2];
+// Fill the input buffer...
+
+byte[] output = new byte[converter.getTargetBufferSize()];
+
+// 'nConverted' represents the number of samples in the output buffer.
+int nConverted = converter.convert(input, output);
+
+// write(output, 0, nConverted * 2); (16-bit PCM sample)
+
+converter.dispose();
+```
+
 ### Enhance audio quality with AudioProcessing
 
 With `AudioProcessing` you can enable audio filters which will enhance audio quality, e.g. filtering out (suppress) noise and echo or remove low frequencies. In addition, `AudioProcessingStats` can be gathered, e.g. to retrieve the audio signal level or if voice has been detected in an audio section.
