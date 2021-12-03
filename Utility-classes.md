@@ -93,7 +93,6 @@ config.noiseSuppression.enabled = true;
 config.noiseSuppression.level = NoiseSuppression.Level.HIGH;
 config.residualEchoDetector.enabled = true;
 config.transientSuppression.enabled = true;
-config.levelEstimation.enabled = true;
 config.voiceDetection.enabled = true;
 
 AudioProcessing audioProcessing = new AudioProcessing();
