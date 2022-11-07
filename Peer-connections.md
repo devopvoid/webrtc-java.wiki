@@ -26,3 +26,24 @@ RTCPeerConnection peerConnection = factory.createPeerConnection(config, candidat
 peerConnection.close();
 factory.dispose();
 ```
+
+#### Set bitrate and framerate constraints
+
+```java
+for (RTCRtpSender sender : peerConnection.getSenders()) {
+	MediaStreamTrack track = sender.getTrack();
+
+	if (nonNull(track) && track.getId().equals(YOUR_TRACK_ID)) {
+		RTCRtpSendParameters sendParams = sender.getParameters();
+
+		for (var encoding : sendParams.encodings) {
+			// In this example the min/max bitrate is 100/300 kbit/s
+			encoding.minBitrate = 100 * 1000;	// bits per second
+			encoding.maxBitrate = 300 * 1000;
+			encoding.maxFramerate = 20;		// for video
+		}
+
+		sender.setParameters(sendParams);
+	}
+}
+```
